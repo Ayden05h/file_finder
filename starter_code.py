@@ -32,7 +32,9 @@ def sum_list(numbers):
     # Hint: if len(numbers) == 0, return 0
     # Otherwise, return numbers[0] + sum_list(numbers[1:])
     
-    pass
+    if len(numbers) == 0:
+        return 0
+    return numbers[0] + sum_list(numbers[1:])
 
 # Uncomment to test sum_list
 # print("\nTest sum_list:")
@@ -62,8 +64,12 @@ def count_even(numbers):
     # Hint: Base case is empty list (return 0)
     # If first number is even, add 1 to count from rest of list
     # If first number is odd, just return count from rest of list
-    
-    pass
+
+    if len(numbers) == 0:
+        return 0
+    if numbers[0] % 2 == 0:
+        return 1 + count_even(numbers[1:])
+    return count_even(numbers[1:])
 
 # Uncomment to test count_even
 # print("\nTest count_even:")
@@ -94,8 +100,12 @@ def find_strings_with(strings, target):
     # If first string contains target, add it to results from rest of list
     # Otherwise, just return results from rest of list
     # Use: if target in strings[0]
-    
-    pass
+
+    if len(strings) == 0:
+        return []
+    if target in strings[0]:
+        return [strings[0]] + find_strings_with(strings[1:], target)
+    return find_strings_with(strings[1:], target)
 
 # Uncomment to test find_strings_with
 # print("\nTest find_strings_with:")
@@ -138,7 +148,13 @@ def count_files(directory_path):
     # 3. For each item, is it a file or directory? Recursively handle directories.
     # 4. How do you combine the results?
     
-    pass
+    if os.path.isfile(directory_path):
+        return 1
+    total = 0 
+    for item in os.listdir(directory_path):
+        full_path = os.path.join(directory_path, item)
+        total += count_files(full_path)
+    return total
 
 
 # ============================================================================
@@ -174,7 +190,15 @@ def find_infected_files(directory_path, extension=".encrypted"):
     # 3. You'll need to build and return a list of matching file paths
     # 4. Use os.path.join() to create full paths
     
-    pass
+    infected = []
+    if os.path.isfile(directory_path):
+        if directory_path.endswith(extension):
+            return [directory_path]
+        return[]
+    for item in os.listdir(directory_path):
+        full_path = os.path.join(directory_path, item)
+        infected += find_infected_files(full_path, extension)
+    return infected
 
 
 # ============================================================================
@@ -187,24 +211,32 @@ if __name__ == "__main__":
     print("Complete the functions above, then run this file to test your work.\n")
     
     ## 1. Uncomment to run tests for count_files functions
-    # print("Total files (Test Case 1):", count_files("test_cases/case1_flat")) # 5
-    # print("Total files (Test Case 2):", count_files("test_cases/case2_nested")) # 4
-    # print("Total files (Test Case 3):", count_files("test_cases/case3_infected")) # 5
+    print("Total files (Test Case 1):", count_files("test_cases/case1_flat")) # 5
+    print("Total files (Test Case 2):", count_files("test_cases/case2_nested")) # 4
+    print("Total files (Test Case 3):", count_files("test_cases/case3_infected")) # 5
 
     ## 2. Uncomment to run count_files for breached files
     # print("Total files (breeched files):", count_files("breach_data")) # ???
 
     ## 3. Uncomment to run tests for find_infected_files function
-    # print("Total Infected Files (Test Case 1):", len(find_infected_files("test_cases/case1_flat"))) # 0
-    # print("Total Infected Files (Test Case 1):", len(find_infected_files("test_cases/case2_nested"))) # 0
-    # print("Total Infected Files (Test Case 3):", len(find_infected_files("test_cases/case3_infected"))) # 3
+    print("Total Infected Files (Test Case 1):", len(find_infected_files("test_cases/case1_flat"))) # 0
+    print("Total Infected Files (Test Case 1):", len(find_infected_files("test_cases/case2_nested"))) # 0
+    print("Total Infected Files (Test Case 3):", len(find_infected_files("test_cases/case3_infected"))) # 3
 
     ## 4. Uncomment to run find_infected breached files
-    # print("Total Infected Files (breached files):", len(find_infected_files("breach_data"))) # ???
+    print("Total Infected Files (breached files):", len(find_infected_files("breach_data"))) # 546
 
     ## 5. Determine how many files were corrupted by department (Finance, HR, and Sales)
-    
+    infected = find_infected_files("breach_data")
+
+finance = [f for f in infected if "contract" in f or "invoice" in f]
+hr = [f for f in infected if "brief" in f or "memo" in f]
+sales = [f for f in infected if "presentation" in f]
 
 
-    
-    print("\n⚠ Uncomment the test functions in the main block to run tests!")
+print("Finance infected files:", len(finance))
+print("HR infected files:", len(hr))
+print("Sales infected files:", len(sales))
+
+
+print("\n⚠ Uncomment the test functions in the main block to run tests!")
